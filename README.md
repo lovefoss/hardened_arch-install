@@ -29,6 +29,15 @@ $ bash hardened_arch-installv1.0.sh
 
 It will ask you some questions, when you answer them, it wil automatically install, compile two packages and harden your arch install. 
 
+## KNOWN RESTRICTIONS 
+
+- This script is fully AI-CODED. I just wanted some convenience when i was hardening my arch. 
+
+- Arch does not have any read-only root file distribution on desktop linux, unlike fedora atomic or openSUSE Aeon do. So this project aims to make the security of arch little closer to these linux desktops, while not restricting any convenience of sudo or traditional package managers convenience.
+
+## WHO IS THIS MODIFIED ARCH FOR? 
+
+- This project's modified Arch Linux is for who want to have more security on their systems but who does not want to give up on their superuser convenience. Closer to secureblue, but far away from regular arch or traditional desktop linux's.
 
 
 
