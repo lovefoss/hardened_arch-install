@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  arch-hardened-install.sh  -  surum 1.1 (2026-12-20)
+#  arch-hardened-install.sh  -  surum 1.0 (2026-12-20)
 #
 #  Tam disk sifreli, sertlestirilmis Arch Linux + KDE Plasma kurulumu.
 #  Islemci mikrokodu otomatik secilir; ekran karti suruculeri (AMD / Intel /
