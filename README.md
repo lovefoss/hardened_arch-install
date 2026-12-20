@@ -2,7 +2,7 @@
 
 A script that configures arch for security and installs it in automated way. 
 
-Hardens based on this site https://privsec.dev/posts/linux/desktop-linux-hardening/.
+Hardens based on this site https://privsec.dev/posts/linux/desktop-linux-hardening/ and secureblue.
 
 ## WHAT DOES THIS SCRIPT DO?
 
