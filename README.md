@@ -22,11 +22,11 @@
 
 ## HOW TO USE THIS? 
 
-Just boot into live Arch USB and run these commands:
+Just boot into live Arch USB, curl it and start the script with these commands:
 
 $ curl -LO https://raw.githubusercontent.com/lovefoss/hardened_arch-install/main/hardened_arch-installv1.0.sh
 
-$ bash hardened_arch-installv1.0.sh --dry-run // This test if any error will exist or not. 
+$ bash hardened_arch-installv1.0.sh --dry-run // This is a test that tests if any error will exist or not
 
 $ bash hardened_arch-installv1.0.sh // This is actual startup of the script. 
 
