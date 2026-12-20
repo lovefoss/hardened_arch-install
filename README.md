@@ -1,8 +1,10 @@
 # hardened_arch-install
 
-A script that configures arch for security and installs it in automated way. 
+- A script that configures Desktop Arch Linux for security and privacy, installs it in automated way. 
 
-Hardens based on this site https://privsec.dev/posts/linux/desktop-linux-hardening/ and secureblue.
+- **THIS PROJECT IS FULLY AI-CODED.** I respect to one who doesn't want to use ai-coded softwares and i don't want to waste your time.
+
+- Hardening opinions comes from privsec https://privsec.dev/posts/linux/desktop-linux-hardening/. And based on most of secureblue hardenings.
 
 ## WHAT DOES THIS SCRIPT DO?
 
@@ -14,8 +16,9 @@ Hardens based on this site https://privsec.dev/posts/linux/desktop-linux-hardeni
 - Configures and enables encrypted NTP, sets DNS as Quad9 on default.
 - Installs KDE, configures as secureblue do, not installs unnecessary KDE bs.
 - Automatically produces and enrolls secure boot keys, if it couldn't enroll the keys to bios, you can enroll it with $secureboot-enroll command.
+- Starting with the v1.01 branch, it does flatpak hardening configurations as secureblue does. But the flatpak+bazaar installation option is on user, it asks before the installation. 
 
-**This script installs and compiles apparmor.d, hardened_malloc from AUR with yay.**
+**This script installs and compiles apparmor.d, hardened_malloc from AUR with yay.** -- This may be changed in the future. 
 
 ## HOW TO USE THIS? 
 
@@ -23,21 +26,32 @@ Just boot into live Arch USB and run these commands:
 
 $ curl -LO https://raw.githubusercontent.com/lovefoss/hardened_arch-install/main/hardened_arch-installv1.0.sh
 
-$ bash hardened_arch-installv1.0.sh --dry-run
+$ bash hardened_arch-installv1.0.sh --dry-run // This test if any error will exist or not. 
 
-$ bash hardened_arch-installv1.0.sh
+$ bash hardened_arch-installv1.0.sh // This is actual startup of the script. 
 
-It will ask you some questions, when you answer them, it wil automatically install, compile two packages and harden your arch install. 
+It will ask you some questions, when you answer them, it will automatically install, compile and configure two packages and which hardens your arch installation.
 
 ## KNOWN RESTRICTIONS 
 
-- This script is fully AI-CODED. I just wanted some convenience when i was hardening my arch. 
+- THIS SCRIPT IS FULLY AI-CODED. I just wanted some convenience when i was trying to harden my Arch.
 
-- Arch does not have any read-only root file distribution on desktop linux, unlike fedora atomic or openSUSE Aeon do. So this project aims to make the security of arch little closer to these linux desktops, while not restricting any convenience of sudo or traditional package managers' convenience.
+- The two AUR packages used during the installation, which may be a problem. Since i don't want to maintain and give so much time; this is a script, not an linux distro as secureblue. 
+
+- Arch does not have any read-only root file distribution on desktop linux, unlike fedora atomic or openSUSE Aeon do. So this project aims to make the security of Arch Linux Desktop closer to these linux desktops, while not restricting any convenience of sudo or traditional package managers' convenience. So the mandatory retardation is not having read-only root files. 
+
+- For now, i didn't tested it yet. The idea came to my mind when i booted into arch live install and was about to install it manually (Just for fun). I didn't do it and started this project. I will test when i'm available.
+
+- The script asks the questions to user in Turkish, which is my mother-tongue. Later on, it will be translated to english.
+
+- It now does not give a DE choice to user. It will be added in the future.
 
 ## WHO IS THIS MODIFIED ARCH FOR? 
 
-- This project's modified Arch Linux is for who want to have more security on their systems but who does not want to give up on their superuser convenience. Closer to secureblue, but far away from regular arch or traditional desktop linux's.
+- This project's configured Arch Linux is for who want to have more security (and little more privacy because of NetworkManager configuration) on their systems but who does not want to give up on their superuser convenience. Closer to secureblue, but far away from regular arch or traditional linux desktops'.
+  
+
+
 
 
 
