@@ -4,7 +4,7 @@
 
 - **THIS PROJECT IS FULLY AI-CODED.** I respect to one who doesn't want to use ai-coded softwares and i don't want to waste your time.
 
-- Hardening opinions comes from privsec https://privsec.dev/posts/linux/desktop-linux-hardening/. And based on most of secureblue hardenings.
+- Some hardening opinions comes from privsec https://privsec.dev/posts/linux/desktop-linux-hardening/. And based on most of secureblue hardenings.
 
 ## WHAT DOES THIS SCRIPT DO?
 
