@@ -498,7 +498,7 @@ dry_report() {
   done
   build_pkg_list
   info "Kurulum su sirayla yapilir:"
-  info "  1) Sorular: ekran karti suruculeri, 32-bit destek, debug (ptrace),"
+  info "  1) Sorular: ekran karti suruculeri, 32-bit destek,"
   info "     hardened_malloc, apparmor.d, ayri yonetici hesabi, deneysel parametreler, Secure Boot"
   info "  2) Disk secimi ve parolalar (kullanici, [admin], root), 'EVET' onayi"
   info "  3) Disk: guvenli silme, 1 GiB EFI + LUKS2 (ext4), LUKS parolasi"
@@ -549,9 +549,7 @@ ask_choices() {
     ENABLE_32BIT=0
   fi
 
-  info "gdb (C/C++ debug araci) ve strace (programin sistem cagrilarini izler) ptrace kullanir."
-  info "Evet: ptrace_scope=1 (sadece kendi baslattigin programlar izlenebilir). Hayir: 3 (tamamen kapali)."
-  if ask_yn "Program debug edecek misin (gdb/strace)?" h; then PTRACE_SCOPE=1; else PTRACE_SCOPE=3; fi
+  PTRACE_SCOPE=2
 
   # XWayland her zaman kapali (secureblue varsayilani); sorulmaz.
   DISABLE_XWAYLAND=1
@@ -1267,9 +1265,8 @@ __SYSCTL_EOF__
   cat > /etc/sysctl.d/99-zz-local.conf <<EOF
 # arch-hardened-install.sh: 55-hardening.conf'tan SONRA okunur ve onu ezer.
 # secureblue ptrace'i ayrica SELinux ile kisitliyor; Arch'ta o yok. 1 = gdb/strace calisir,
-# 3 = ptrace tamamen kapali.
-kernel.yama.ptrace_scope = $PTRACE_SCOPE
-# linux-hardened yetkisiz user namespace'leri kapatir. Flatpak/bubblewrap ve tarayici
+# 3 = ptrace tamamen kapali. 
+# Flatpak/bubblewrap ve tarayici
 # sandbox'lari bunlara ihtiyac duyar (secureblue bunu SELinux ile alan bazinda kisitliyor).
 kernel.unprivileged_userns_clone = 1
 # Laptop yonlendirici degil: IP yonlendirme kapali (VM/konteyner aglari gerekirse 1 yap)
@@ -2379,7 +2376,7 @@ EOF
     printf '     /etc/pacman.conf'"'"'ta [multilib]'"'"'i ac, sudo pacman -Syu %s,\n' "${PKGS_32BIT[*]}"
     printf '     sudo mkinitcpio -P, XWayland'"'"'i ac.\n'
     cat <<'EOF'
-   - ptrace (gdb/strace): /etc/sysctl.d/99-zz-local.conf (1 = debug mumkun, 3 = kapali)
+   - ptrace (gdb/strace): /etc/sysctl.d/99-zz-local.conf 2 = sadece root (sudo gdb / sudo strace)
    - Kapali cekirdek modulleri: /etc/modprobe.d/60-secureblue-blacklist.conf
      (acmak icin satirin basina # koy, yeniden baslat)
    - Hatali parola kilidi (50 deneme, 24 saat): su ile root olup  faillock --user <ad> --reset
