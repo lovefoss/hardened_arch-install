@@ -22,7 +22,9 @@ Hardens based on this site https://privsec.dev/posts/linux/desktop-linux-hardeni
 Just boot into live Arch USB and run these commands:
 
 $ curl -LO https://raw.githubusercontent.com/lovefoss/hardened_arch-install/main/hardened_arch-installv1.0.sh
+
 $ bash hardened_arch-installv1.0.sh --dry-run
+
 $ bash hardened_arch-installv1.0.sh
 
 It will ask you some questions, when you answer them, it wil automatically install, compile two packages and harden your arch install. 
