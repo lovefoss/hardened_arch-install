@@ -12,8 +12,8 @@ Hardens based on this site https://privsec.dev/posts/linux/desktop-linux-hardeni
 - Configures kernel parameters of linux-hardened as secureblue does.
 - Configures NetworkManager as per-network MAC randomizaton.
 - Configures and enables encrypted NTP, sets DNS as Quad9 on default.
-- Installs KDE, configures as in secureblue do
-- Automatically enrolls secure boot keys, if not, you can enroll it with secureboot-enroll
+- Installs KDE, configures as secureblue do, not installs unnecessary KDE bs.
+- Automatically produces and enrolls secure boot keys, if it couldn't enroll the keys to bios, you can enroll it with $secureboot-enroll command.
 
 **This script installs and compiles apparmor.d, hardened_malloc from AUR with yay.**
 
@@ -33,7 +33,7 @@ It will ask you some questions, when you answer them, it wil automatically insta
 
 - This script is fully AI-CODED. I just wanted some convenience when i was hardening my arch. 
 
-- Arch does not have any read-only root file distribution on desktop linux, unlike fedora atomic or openSUSE Aeon do. So this project aims to make the security of arch little closer to these linux desktops, while not restricting any convenience of sudo or traditional package managers convenience.
+- Arch does not have any read-only root file distribution on desktop linux, unlike fedora atomic or openSUSE Aeon do. So this project aims to make the security of arch little closer to these linux desktops, while not restricting any convenience of sudo or traditional package managers' convenience.
 
 ## WHO IS THIS MODIFIED ARCH FOR? 
 
