@@ -1,10 +1,10 @@
 # hardened_arch-install
 
-- A script that configures Desktop Arch Linux for security and privacy, installs it in automated way. 
+- A script that configures Server and Desktop Arch Linux for security and privacy, installs it in automated way. 
 
 - **THIS PROJECT IS FULLY AI-CODED.** I respect to one who doesn't want to use ai-coded softwares and i don't want to waste your time.
 
-- Some hardening opinions comes from privsec https://privsec.dev/posts/linux/desktop-linux-hardening/. And based on most of secureblue hardenings.
+- Some hardening opinions comes from privsec https://privsec.dev/posts/linux/desktop-linux-hardening/ , most of it based on GrapheneOS's infrastructure repo and secureblue hardenings.
 
 ## WHAT DOES THESE SCRIPTS DO?
 
