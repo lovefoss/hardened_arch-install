@@ -6,7 +6,9 @@
 
 - Some hardening opinions comes from privsec https://privsec.dev/posts/linux/desktop-linux-hardening/. And based on most of secureblue hardenings.
 
-## WHAT DOES THIS SCRIPT DO?
+## WHAT DOES THESE SCRIPTS DO?
+
+* The desktop linux script
 
 - Asks user to install which graphics driver to install
 - Installs and configures hardened_malloc from GrapheneOS
@@ -16,19 +18,29 @@
 - Configures and enables encrypted NTP, sets DNS as Quad9 on default.
 - Installs KDE, configures as secureblue do, not installs unnecessary KDE bs.
 - Automatically produces and enrolls secure boot keys, if it couldn't enroll the keys to bios, you can enroll it with $secureboot-enroll command.
-- Starting with the v1.01 branch, it does flatpak hardening configurations as secureblue does. But the flatpak+bazaar installation option is on user, it asks before the installation. 
+- Starting with the v1.01 branch, it does flatpak hardening configurations as secureblue does. But the flatpak+bazaar installation option is on user, it asks before the installation.
+
+---
+
+* The server linux script
+
+- Hardens your pre-installed arch linux server with doing:
+- Checks the bootloader, KVM, disk space. If it's not appropriate, it stops.
+- If it's appropriate, it installs linux-hardened, linux-lts, nftables, unbound, chrony, AppArmor and Podman from pacman. hardened_malloc from GrapheneOS is installed from AUR.
+- The DNS is local with DNSSEC, with unbound.
+- To be added... much more coming 
 
 **This script installs and compiles apparmor.d, hardened_malloc from AUR with yay.** -- This may be changed in the future. 
-
+---
 ## HOW TO USE THIS? 
 
 Just boot into live Arch USB, curl it and start the script with these commands:
 
-$ curl -LO https://raw.githubusercontent.com/lovefoss/hardened_arch-install/main/hardened_arch-installv1.0.sh
+  curl -LO https://raw.githubusercontent.com/lovefoss/hardened_arch-install/main/hardened_arch-installv1.0.sh
 
-$ bash hardened_arch-installv1.0.sh --dry-run // This is a test that tests if any error will exist or not
+  bash hardened_arch-installv1.0.sh --dry-run # This is a test that tests if any error will exist or not
 
-$ bash hardened_arch-installv1.0.sh // This is actual startup of the script. 
+  bash hardened_arch-installv1.0.sh # This is actual startup of the script. 
 
 It will ask you some questions, when you answer them, it will automatically install, compile and configure two packages and which hardens your arch installation.
 
